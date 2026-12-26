@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prof. Ingrid Solberg — Principal &amp; Architecture Scholar</title>
+    <meta
+      name="description"
+      content="Executive resume, education, official posts, experience, and research of Prof. Ingrid Solberg, Principal of Royal Nordic University in Copenhagen."
+    />
+    <meta name="author" content="Prof. Ingrid Solberg" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#FCFBF8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F1411" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Prof. Ingrid Solberg — Principal &amp; Architecture Scholar" />
+    <meta
+      property="og:description"
+      content="Executive resume, education, official posts, experience, and research of Prof. Ingrid Solberg, Principal of Royal Nordic University in Copenhagen."
+    />
+    <meta property="og:site_name" content="Prof. Ingrid Solberg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Prof. Ingrid Solberg — Principal &amp; Architecture Scholar" />
+    <meta
+      name="twitter:description"
+      content="Executive resume, education, official posts, experience, and research of Prof. Ingrid Solberg, Principal of Royal Nordic University in Copenhagen."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('solberg-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Ingrid Solberg",
+            "honorificPrefix": "Prof.",
+            "jobTitle": "Principal & Professor of Urban Architecture",
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "Royal Nordic University",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Copenhagen",
+                "addressCountry": "DK"
+              }
+            },
+            "knowsAbout": [
+              "Mass Timber Architecture",
+              "Daylight Ergonomics",
+              "Coastal Urban Resilience",
+              "Nordic Civic Design",
+              "Architectural Pedagogy"
+            ],
+            "email": "mailto:i.solberg@royal-nordic.edu"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are you currently accepting new doctoral (PhD) candidates?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. I typically supervise one to two incoming PhD fellows each autumn whose proposals intersect with mass timber civic infrastructure, daylight equity, or coastal adaptation. Please send a two-page research prospectus prior to the university's March deadline."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do students schedule office hours or thesis consultations?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Weekly office hours are held on Tuesdays from 13:30 to 15:30 CET in Atelier Building B, Room 314, as well as online for visiting researchers. Please submit a brief request through the contact form at least 48 hours ahead."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are you available for keynote lectures, design juries, or peer review?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "I accept a limited number of keynote invitations, external thesis jury roles, and editorial board reviews each semester. Kindly share tentative dates, venue details, and thematic scope."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#FCFBF8] text-[#181A17] dark:bg-[#0F1411] dark:text-[#F2EFE8] antialiased selection:bg-[#3F5B48]/20 selection:text-[#181A17] dark:selection:bg-[#98B59F]/30 dark:selection:text-[#FAF9F6]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

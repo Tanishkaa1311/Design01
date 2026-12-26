@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Elevated Scandinavian Luxury Palette */
+  --color-nordic-canvas: #FCFBF8;
+  --color-nordic-surface: #FFFFFF;
+  --color-nordic-linen: #F1ECE1;
+  --color-nordic-sand: #E6DFD0;
+  --color-nordic-mist: #E7ECE7;
+  --color-nordic-line: #DDD5C7;
+  --color-nordic-ink: #181A17;
+  --color-nordic-muted: #575B54;
+  --color-nordic-pine: #233329;
+  --color-nordic-pine-deep: #1B2720;
+  --color-nordic-sage: #3F5B48;
+  --color-nordic-sage-hover: #2E4536;
+  --color-nordic-brass: #9E7F4F;
+
+  /* Deep Nordic Forest Dark Mode */
+  --color-dusk-canvas: #0F1411;
+  --color-dusk-surface: #151C18;
+  --color-dusk-elevated: #1D2621;
+  --color-dusk-band: #18221C;
+  --color-dusk-line: #28332C;
+  --color-dusk-ink: #F2EFE8;
+  --color-dusk-muted: #A6ACA4;
+  --color-dusk-sage: #98B59F;
+  --color-dusk-brass: #CBB286;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  background-color: #FCFBF8;
+  color: #181A17;
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark body {
+  background-color: #0F1411;
+  color: #F2EFE8;
+  letter-spacing: 0.008em;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.editorial-headline {
+  font-family: var(--font-serif);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft Scandinavian glassmorphic header surface */
+.nordic-glass {
+  background-color: rgba(252, 251, 248, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(35, 51, 41, 0.06), 0 8px 30px -20px rgba(24, 26, 23, 0.16);
+}
+
+.dark .nordic-glass {
+  background-color: rgba(15, 20, 17, 0.86);
+  box-shadow: 0 1px 0 rgba(152, 181, 159, 0.09), 0 12px 32px -18px rgba(0, 0, 0, 0.6);
+}
+
+/* Subtle atmospheric hero wash (refined Nordic morning daylight) */
+.hero-atmosphere {
+  background-image:
+    radial-gradient(65% 55% at 82% 20%, rgba(190, 206, 192, 0.32) 0%, rgba(252, 251, 248, 0) 70%),
+    radial-gradient(50% 45% at 10% 85%, rgba(226, 214, 192, 0.38) 0%, rgba(252, 251, 248, 0) 70%);
+}
+
+.dark .hero-atmosphere {
+  background-image:
+    radial-gradient(60% 55% at 82% 18%, rgba(63, 91, 72, 0.28) 0%, rgba(15, 20, 17, 0) 70%),
+    radial-gradient(45% 40% at 12% 85%, rgba(158, 127, 79, 0.14) 0%, rgba(15, 20, 17, 0) 70%);
+}
+
+/* Whisper-soft architectural shadow */
+.nordic-shadow {
+  box-shadow: 0 12px 36px -18px rgba(24, 26, 23, 0.14), 0 2px 6px -2px rgba(24, 26, 23, 0.04);
+}
+
+.dark .nordic-shadow {
+  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.55);
+}
+
+/* Compositor-only reveal transitions */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 640ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #3F5B48;
+  outline-offset: 3px;
+}
+
+.dark :focus-visible {
+  outline-color: #98B59F;
+}
+
+/* Smooth CSS grid accordion */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+@media print {
+  header,
+  footer,
+  button,
+  [role="tablist"],
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #181A17 !important;
+  }
+
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+}
